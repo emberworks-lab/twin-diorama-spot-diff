@@ -170,3 +170,31 @@ build follows.
   clearing all 20 stages with 3 stars and old-save migration.
 - All four 1280×720 screenshots regenerated and viewed full-size +
   320px thumbnails; new-stage contact sheet and stage select viewed.
+
+## Round 8 — mobile adaptation (Aaron's request)
+- Portrait phones (≤680px): twins stack vertically at near-full width
+  (~360px panels on a 390px phone, up from ~330px), top bar collapses to
+  one row (stage name, progress dots, clock, hearts, 42px icon buttons;
+  score/combo move out — combo floats as a pill over the top twin),
+  bottom bar is a status line plus five equal 44px-tall buttons that all
+  fit (Replay was previously clipped off-screen).
+- Landscape phones (≤500px tall): slim 48/52px bars, twins stay side by
+  side and grow (~304px panels at 844×390, up from ~264px); the title
+  menu's secondary buttons sit side by side so nothing scrolls; small
+  landscape (667×375) drops the stage capsule so dots no longer overlap
+  the stage name. Stacking is now keyed on orientation, not width alone.
+- Safe areas: `viewport-fit=cover` plus `env(safe-area-inset-*)` padding
+  on both bars, the stage and every overlay card.
+- Touch: `touch-action:none` on the panels (no scroll/double-tap-zoom
+  stealing taps), wider hit tolerance on coarse pointers
+  (`max(r+22, 42)` logical px vs `max(r+14, 30)`), found-ring re-taps
+  forgiven wider, short vibration on hit/wrong, keyboard hints and the
+  keyboard help step hidden on touch devices in favour of a tap hint,
+  all buttons ≥42–48px tall.
+- Fixes found by looking: stage-select right column was clipped at
+  390px (grid now `minmax(0,1fr)`), help card's Back button fell below
+  the fold, stage name truncated to "Morning…" in portrait.
+- Verified by eye at 390×844 (title/play/stages/help/clear), 360×740,
+  844×390 (title/play/stages) and 667×375, plus 1280×720 desktop
+  regression; self-test ALL PASS, pixel audit ALL PASS. Mobile renders
+  saved as `screenshots/mobile-*.jpg`.

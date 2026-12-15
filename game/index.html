@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Twin Diorama — Spot the Difference</title>
 <meta name="description" content="Twenty hand-drawn twin dioramas, 157 sneaky differences. A single-file offline spot-the-difference game.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F141D'/%3E%3Crect x='7' y='14' width='22' height='36' rx='5' fill='%23F4EFE6'/%3E%3Crect x='35' y='14' width='22' height='36' rx='5' fill='%23F4EFE6'/%3E%3Ccircle cx='18' cy='32' r='6' fill='none' stroke='%232EE59D' stroke-width='3.4'/%3E%3Ccircle cx='46' cy='32' r='6' fill='none' stroke='%23F5B841' stroke-width='3.4'/%3E%3C/svg%3E">
@@ -15,6 +15,8 @@
     background-image:radial-gradient(#1C2536 1.4px,transparent 1.5px);
     background-size:24px 24px;
     -webkit-user-select:none;user-select:none;
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;
+    -webkit-tap-highlight-color:transparent;overscroll-behavior:none;
   }
   #app{display:flex;flex-direction:column;height:100dvh}
   /* ---------- top / bottom bars ---------- */
@@ -78,7 +80,7 @@
   .panel{background:#F4EFE6;padding:8px;border-radius:16px;flex:none;
     box-shadow:0 18px 44px rgba(0,0,0,.5),0 3px 10px rgba(0,0,0,.4);
     width:min(760px,calc((100dvh - 152px)*1.1111),calc(50vw - 42px))}
-  .panel canvas{display:block;width:100%;aspect-ratio:600/540;border-radius:9px;cursor:crosshair;touch-action:manipulation}
+  .panel canvas{display:block;width:100%;aspect-ratio:600/540;border-radius:9px;cursor:crosshair;touch-action:none}
   .panel.shake{animation:shake .32s ease}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
   /* ---------- overlays ---------- */
@@ -188,32 +190,124 @@
   }
   @media (max-width:1420px){#keyHints{display:none}}
   @media (max-width:900px){#stageName{font-size:16px}}
-  @media (max-width:680px){
-    #stageWrap{flex-direction:column;gap:12px;padding:10px}
+  /* touch devices: keyboard hints are noise, targets grow */
+  .touchKeys{display:none}
+  @media (pointer:coarse){
+    .pillBtn kbd,#keyHints,.kbStep{display:none!important}
+    #ovTitle .footKeys:not(.touchKeys):not(#titleStars):not(#titleResetRow){display:none}
+    .touchKeys{display:flex}
+    .iconBtn{width:42px;height:42px}
+    .pillBtn{min-height:44px}
+    .ghostBtn,.bigBtn{min-height:48px}
+  }
+  /* ---------- phones, portrait: twins stacked, one-row bars ---------- */
+  @media (max-width:680px) and (orientation:portrait){
+    #topbar{height:auto;min-height:54px;flex-wrap:nowrap;gap:8px;
+      padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left))}
+    #stageCapsule,#stageStars,#scoreLabel,#scoreWrap,#timeTrack{display:none}
+    .bar .left{flex:0 1 auto;gap:6px}
+    .bar .right{flex:none;gap:8px}
+    #stageName{font-size:15px;max-width:124px;overflow:hidden;text-overflow:ellipsis}
+    #dots{gap:3px}.dot{width:9px;height:9px;border-width:1.5px}
+    #comboPill{position:fixed;top:calc(60px + env(safe-area-inset-top));left:50%;
+      transform:translateX(-50%);z-index:15;min-width:78px;padding:3px 10px 5px}
+    #comboText{font-size:12.5px}
+    #timeText{font-size:17px}
+    #hearts{font-size:15px;letter-spacing:1px}
+    #scoreText{font-size:16px}
+    .iconBtn{width:42px;height:42px;border-radius:11px}
+    #stageWrap{flex-direction:column;gap:10px;
+      padding:8px calc(8px + env(safe-area-inset-right)) 8px calc(8px + env(safe-area-inset-left))}
     #divider{display:none}
-    .panel{width:min(94vw,calc((100dvh - 248px)*.5555))}
-    h1{font-size:38px}.card{padding:22px}
+    .panel{padding:6px;border-radius:14px;
+      width:min(96vw,calc((100dvh - 196px)*.5555))}
+    #botbar{height:auto;flex-wrap:wrap;gap:6px;
+      padding:6px calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+    #statusText{order:-1;flex-basis:100%;font-size:13.5px;line-height:1.25;padding:0}
+    #botbar .right{flex:1;gap:6px;justify-content:space-between}
+    .pillBtn{flex:1;justify-content:center;padding:8px 2px;font-size:12.5px;min-height:44px;gap:4px}
+    h1{font-size:38px}h2{font-size:27px}
+    .overlay{padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+    .card{padding:22px;max-height:calc(100dvh - 24px)}
     #ovTitle .card{padding:24px 20px 20px}
     #ovTitle h1{font-size:40px}
     #ovTitle .ruleChip{font-size:11.5px;padding:7px 6px}
-    .menuStack .bigBtn{font-size:18px;padding:14px 14px}
-    #stageGrid{grid-template-columns:repeat(2,1fr)}
-    #topbar{height:auto;min-height:56px;flex-wrap:wrap;padding:8px 10px;row-gap:6px}
-    #stageCapsule,#stageStars,#scoreLabel{display:none}
-    #stageName{font-size:16px}
-    #timeTrack{width:54px}
-    #hearts{font-size:17px}
-    .iconBtn{width:34px;height:34px}
-    #botbar{height:auto;flex-wrap:wrap;padding:8px 10px;row-gap:6px}
-    #statusText{order:-1;flex-basis:100%;font-size:13.5px}
-    .pillBtn{padding:8px 13px;font-size:13px}
+    .menuStack .bigBtn{font-size:18px;padding:14px}
+    .btnRow{gap:9px}
+    .btnRow .bigBtn{flex:1 1 100%;padding:14px 18px;font-size:17px}
+    .btnRow .ghostBtn{flex:1 1 40%;padding:12px 10px;font-size:15px}
+    #stageGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+      max-height:calc(100dvh - 196px)}
+    #ovStages .card{padding:18px 14px}
+    .stageCard{padding:7px;min-width:0}
+    .stageCard .nm{font-size:13px}
+    .stageCard .kind{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .stageCard .meta{font-size:10.5px;gap:4px}
     #catalogue{grid-template-columns:1fr}
-    #ovHelp .card{padding:16px 16px}
+    #clearStars{font-size:44px}
+    #ovHelp .card{padding:16px}
+    #ovHelp h2{font-size:25px}
     .helpTwins{gap:8px}
-    .helpTwin canvas{width:37vw}
+    .helpTwin canvas{width:35vw}
     .helpTwin figcaption{font-size:10px;letter-spacing:.04em}
-    #ovTrans .tName{font-size:38px}
-    #ovTrans .transCard{padding:16px 24px}
+    .helpSteps li{font-size:13px}
+    #ovTrans .tName{font-size:36px}
+    #ovTrans .transCard{padding:16px 24px;max-width:92vw}
+  }
+  /* ---------- phones, landscape: slim bars, twins side by side ---------- */
+  @media (orientation:landscape) and (max-height:500px){
+    #topbar{height:auto;min-height:48px;gap:10px;
+      padding:calc(3px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 3px calc(12px + env(safe-area-inset-left))}
+    #botbar{height:auto;min-height:52px;gap:10px;
+      padding:4px calc(12px + env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+    #stageCapsule{padding:4px 9px;font-size:11px}
+    #stageName{font-size:16px}
+    #stageStars{display:none}
+    #dots{gap:5px}.dot{width:11px;height:11px}
+    #comboPill{min-width:76px;padding:3px 10px 5px}
+    #comboText{font-size:12.5px}
+    #timeText{font-size:17px}#timeTrack{width:64px}
+    #hearts{font-size:17px;letter-spacing:2px}
+    #scoreLabel{display:none}#scoreText{font-size:17px}
+    .iconBtn{width:40px;height:40px}
+    #stageWrap{gap:18px;padding:8px calc(14px + env(safe-area-inset-right)) 8px calc(14px + env(safe-area-inset-left))}
+    .panel{padding:6px;width:min(760px,calc((100dvh - 128px)*1.1111),calc(50vw - 40px))}
+    #statusText{font-size:13.5px;text-align:left;padding:0}
+    #botbar .right{flex:none;gap:8px}
+    .bar .left{min-width:0}
+    #stageName{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+    .pillBtn{padding:7px 13px;font-size:13px;min-height:42px}
+    .overlay{padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+    .card{padding:18px 26px;max-height:calc(100dvh - 20px)}
+    h1{font-size:38px}h2{font-size:26px}
+    .sub{font-size:14px;margin-top:8px}
+    #ovTitle .card{padding:18px 34px 16px}
+    #ovTitle h1{font-size:40px}
+    #ovTitle .rulesRow{margin-top:10px}
+    .menuStack{margin-top:14px;gap:8px;flex-direction:row;flex-wrap:wrap;width:min(430px,100%)}
+    .menuStack .ghostBtn{flex:1 1 40%}
+    .menuStack .bigBtn{padding:12px 18px;font-size:18px}
+    .menuStack .ghostBtn{padding:9px 18px;font-size:14.5px}
+    #titleStars{margin-top:12px;padding-top:10px}
+    .footKeys{margin-top:10px}
+    #ovTitle .footKeys:not(#titleStars):not(#titleResetRow){display:none}
+    #stageGrid{grid-template-columns:repeat(5,minmax(0,1fr));max-height:calc(100dvh - 150px)}
+    #ovHelp .card{padding:14px 24px}
+    .helpTwin canvas{width:132px}
+    .helpSteps{gap:4px}
+    .helpSteps li{font-size:12.8px}
+    #clearStars{font-size:40px}
+    .breakdown{margin-top:8px}
+    #catalogue{display:none}
+    #ovTrans .tName{font-size:40px}
+  }
+  @media (orientation:landscape) and (max-height:500px) and (max-width:760px){
+    #stageCapsule,#timeTrack{display:none}
+    #stageName{font-size:15px;max-width:128px}
+    #dots{gap:3px}.dot{width:9px;height:9px}
+    #comboPill{min-width:70px}
+    .pillBtn{padding:7px 10px;font-size:12.5px}
+    #statusText{font-size:12.5px}
   }
 </style>
 </head>
@@ -282,6 +376,9 @@
     <div class="footKeys">
       <span><kbd>Click</kbd> a difference</span><span><kbd>WASD</kbd>+<kbd>Space</kbd> aim</span>
       <span><kbd>H</kbd> hint</span><span><kbd>R</kbd> replay</span>
+    </div>
+    <div class="footKeys touchKeys">
+      <span>👆 Tap a difference on either twin</span><span>◎ Hint if stuck</span>
     </div>
   </div>
 </div>
@@ -360,7 +457,7 @@
         neighbourhood for −50 points, three per stage.</span></li>
       <li><span class="n">4</span><span>Earn up to <b>★★★</b> per diorama: flawless with no
         hints is three stars. Stars and your best score are <b>saved on this device</b>.</span></li>
-      <li><span class="n">5</span><span>Keyboard works too: <kbd>WASD</kbd> aim (the ghost mirrors
+      <li class="kbStep"><span class="n">5</span><span>Keyboard works too: <kbd>WASD</kbd> aim (the ghost mirrors
         on the twin), <kbd>Space</kbd> mark, <kbd>Tab</kbd> switch side, <kbd>1–9</kbd> jump cells,
         <kbd>G</kbd> grid, <kbd>P</kbd> pause, <kbd>R</kbd> replay, <kbd>M</kbd> mute.</span></li>
     </ol>
@@ -1717,6 +1814,10 @@ function fitCanvases(){
   }
 }
 window.addEventListener('resize', fitCanvases);
+window.addEventListener('orientationchange', ()=>setTimeout(fitCanvases,80));
+if(window.visualViewport) visualViewport.addEventListener('resize', fitCanvases);
+const COARSE = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+function buzz(ms){ try{ if(COARSE && navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden && G.screen==='playing') pauseGame();
 });
@@ -1992,7 +2093,7 @@ function markAt(x,y,side,viaKeyboard){
   // already-found ring -> gentle reminder, no penalty
   for(const i of G.found){
     const d = st.diffs[i];
-    if(Math.hypot(x-d.x,y-d.y) <= d.r+12){
+    if(Math.hypot(x-d.x,y-d.y) <= d.r+(COARSE?18:12)){
       setStatus('<span class="hinty">Already found:</span> '+d.label+'.');
       return 'found-again';
     }
@@ -2002,7 +2103,9 @@ function markAt(x,y,side,viaKeyboard){
   st.diffs.forEach((d,i)=>{
     if(G.found.has(i)) return;
     const dist = Math.hypot(x-d.x,y-d.y);
-    if(dist <= Math.max(d.r+14,30) && dist<bestDist){ best=i; bestDist=dist; }
+    // fingers are blunter than cursors: wider net on touch screens
+    const tol = COARSE ? Math.max(d.r+22,42) : Math.max(d.r+14,30);
+    if(dist <= tol && dist<bestDist){ best=i; bestDist=dist; }
   });
   if(best>=0){
     const d = st.diffs[best];
@@ -2015,7 +2118,7 @@ function markAt(x,y,side,viaKeyboard){
     G.fx.push({x:d.x,y:d.y,r:Math.max(d.r,26),t0:nowMs});
     G.floaters.push({x:d.x,y:d.y-d.r-8,text:'+'+pts,t0:nowMs});
     burst(d.x,d.y);
-    sndFound(G.combo);
+    sndFound(G.combo); buzz(18);
     setStatus('<span class="good">✓ '+d.label+'</span> &nbsp;+'+pts+
       ' &nbsp;·&nbsp; '+(st.diffs.length-G.found.size)+' to go');
     syncHUD(best);
@@ -2033,7 +2136,7 @@ function markAt(x,y,side,viaKeyboard){
   const panel = side===0 ? $('panelL') : $('panelR');
   panel.classList.remove('shake'); void panel.offsetWidth;
   panel.classList.add('shake');
-  sndWrong();
+  sndWrong(); buzz([30,40,30]);
   setStatus(G.lives>0
     ? '<span class="bad">✕ Not there.</span> '+G.lives+(G.lives===1?' heart':' hearts')+' left — compare carefully.'
     : '<span class="bad">✕ Not there.</span> No hearts left.');

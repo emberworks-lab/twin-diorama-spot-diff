@@ -29,7 +29,9 @@ Stages are freely selectable, so later rooms are one click away. The vertical ma
 page (with a worked example) is one click or `?` key away from the menu,
 pause and HUD, stage intros slide the twins in under a title card, and
 every screen can return to the main menu. Stars, best score and the mute
-setting persist in `localStorage` on this device.
+setting persist in `localStorage` on this device. On phones the twins
+stack vertically in portrait and stay side by side in landscape, with
+safe-area padding, 44px touch targets and a wider tap tolerance.
 
 Fully keyboard playable: WASD/arrows move a crosshair that mirrors as a
 ghost on the twin panel (Shift for precision), Tab switches sides, 1–9
