@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twin Diorama — Spot the Difference</title>
-<meta name="description" content="Six hand-drawn twin dioramas, 45 sneaky differences. A single-file offline spot-the-difference game.">
+<meta name="description" content="Twenty hand-drawn twin dioramas, 157 sneaky differences. A single-file offline spot-the-difference game.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F141D'/%3E%3Crect x='7' y='14' width='22' height='36' rx='5' fill='%23F4EFE6'/%3E%3Crect x='35' y='14' width='22' height='36' rx='5' fill='%23F4EFE6'/%3E%3Ccircle cx='18' cy='32' r='6' fill='none' stroke='%232EE59D' stroke-width='3.4'/%3E%3Ccircle cx='46' cy='32' r='6' fill='none' stroke='%23F5B841' stroke-width='3.4'/%3E%3C/svg%3E">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -106,6 +106,26 @@
     padding:13px 28px;font-size:16px;font-weight:800}
   .ghostBtn:hover{border-color:#F5B841;color:#F5B841}
   .footKeys{margin-top:18px;font-size:12.5px;color:#8B9BB4;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  /* main menu — vertical stack, one clear hierarchy */
+  #ovTitle .card{max-width:500px;padding:34px 44px 26px}
+  #ovTitle h1{font-size:54px}
+  #ovTitle .sub{max-width:402px;font-size:15.5px}
+  #ovTitle .rulesRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;
+    margin:16px auto 0;max-width:412px;width:100%}
+  #ovTitle .ruleChip{padding:7px 10px;font-size:12.5px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .menuStack{display:flex;flex-direction:column;gap:11px;
+    width:min(344px,100%);margin:22px auto 0}
+  .menuStack .bigBtn{width:100%;padding:16px 18px;font-size:20px;line-height:1.15}
+  .menuStack .ghostBtn{width:100%;padding:12px 18px;font-size:15.5px;
+    background:rgba(15,20,29,.55)}
+  #titleStars{margin-top:20px;padding-top:15px;border-top:1px dashed #283449;
+    font-size:13px;gap:8px 18px}
+  #titleResetRow{margin-top:10px}
+  #titleResetRow .ghostBtn{border-color:transparent;color:#8B9BB4;
+    text-decoration:underline;text-underline-offset:3px}
+  #titleResetRow .ghostBtn:hover{color:#FF5C6C}
+  #ovTitle .footKeys:last-child{margin-top:14px}
   /* help / tutorial */
   #ovHelp .card{max-width:760px;padding:18px 34px}
   #ovHelp h2{font-size:29px}
@@ -138,14 +158,16 @@
   @keyframes enterL{from{opacity:0;transform:translateX(-56px) rotate(-1.2deg)}to{opacity:1;transform:none}}
   @keyframes enterR{from{opacity:0;transform:translateX(56px) rotate(1.2deg)}to{opacity:1;transform:none}}
   /* stage select */
-  #stageGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-  #ovStages .card{padding:22px 30px}
+  #stageGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px;
+    max-height:calc(100dvh - 215px);overflow-y:auto;padding:2px 6px 6px 2px;
+    scrollbar-width:thin;scrollbar-color:#475569 transparent}
+  #ovStages .card{padding:22px 26px;max-width:980px}
   #ovStages h2{font-size:28px}
   .stageCard{background:#0F141D;border:1px solid #283449;border-radius:16px;padding:8px;cursor:pointer;text-align:left;color:#F8FAFC}
   .stageCard:hover{border-color:#F5B841}
   .stageCard canvas{width:100%;aspect-ratio:600/452;object-fit:cover;object-position:center 42%;border-radius:9px;display:block}
-  .stageCard .nm{font-weight:800;font-size:15px;margin-top:9px}
-  .stageCard .meta{font-size:12px;color:#8B9BB4;margin-top:2px;display:flex;justify-content:space-between}
+  .stageCard .nm{font-weight:800;font-size:13.5px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stageCard .meta{font-size:11px;color:#8B9BB4;margin-top:2px;display:flex;justify-content:space-between}
   .stageCard .kind{font-size:11px;color:#F5B841;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-top:2px}
   .stageCard .st{color:#F5B841;letter-spacing:1px}
   .stageCard .st .dim{color:#334155}
@@ -171,6 +193,10 @@
     #divider{display:none}
     .panel{width:min(94vw,calc((100dvh - 248px)*.5555))}
     h1{font-size:38px}.card{padding:22px}
+    #ovTitle .card{padding:24px 20px 20px}
+    #ovTitle h1{font-size:40px}
+    #ovTitle .ruleChip{font-size:11.5px;padding:7px 6px}
+    .menuStack .bigBtn{font-size:18px;padding:14px 14px}
     #stageGrid{grid-template-columns:repeat(2,1fr)}
     #topbar{height:auto;min-height:56px;flex-wrap:wrap;padding:8px 10px;row-gap:6px}
     #stageCapsule,#stageStars,#scoreLabel{display:none}
@@ -195,7 +221,7 @@
 <div id="app">
   <div class="bar" id="topbar">
     <div class="left">
-      <span class="capsule" id="stageCapsule">STAGE 1 / 6</span>
+      <span class="capsule" id="stageCapsule">STAGE 1 / 20</span>
       <span id="stageName">Morning Café</span>
       <span id="stageStars"></span>
     </div>
@@ -239,29 +265,29 @@
     <p class="sub">Two hand-built miniature rooms, side by side — almost identical.
       Hunt down every sneaky difference before the clock runs out.</p>
     <div class="rulesRow">
-      <span class="ruleChip"><b>6</b> dioramas</span>
+      <span class="ruleChip"><b>20</b> dioramas</span>
       <span class="ruleChip"><b>5–10</b> differences each</span>
       <span class="ruleChip"><b>♥♥♥</b> three lives</span>
-      <span class="ruleChip">chain finds for <b>×3</b> combo</span>
+      <span class="ruleChip"><b>×3</b> combo chains</span>
     </div>
-    <div class="btnRow">
+    <div class="menuStack">
       <button class="bigBtn" id="startBtn">▶&nbsp; Start hunting</button>
-      <button class="ghostBtn" id="titleStagesBtn">Choose a stage</button>
-      <button class="ghostBtn" id="titleHelpBtn">? How to play</button>
+      <button class="ghostBtn" id="titleStagesBtn">▦&nbsp; Choose a stage</button>
+      <button class="ghostBtn" id="titleHelpBtn">?&nbsp; How to play</button>
     </div>
     <div class="footKeys" id="titleStars" style="display:none"></div>
     <div class="footKeys" id="titleResetRow" style="display:none;margin-top:8px">
       <button class="ghostBtn" id="titleResetBtn" style="padding:6px 16px;font-size:12.5px">Reset saved progress</button>
     </div>
     <div class="footKeys">
-      <span><kbd>Click</kbd> a difference</span><span><kbd>WASD</kbd>+<kbd>Space</kbd> keyboard aim</span>
-      <span><kbd>H</kbd> sonar hint</span><span><kbd>R</kbd> replay</span>
+      <span><kbd>Click</kbd> a difference</span><span><kbd>WASD</kbd>+<kbd>Space</kbd> aim</span>
+      <span><kbd>H</kbd> hint</span><span><kbd>R</kbd> replay</span>
     </div>
   </div>
 </div>
 
 <div class="overlay" id="ovStages">
-  <div class="card" style="max-width:800px">
+  <div class="card">
     <div class="eyebrow" id="stagesEyebrow">FREE SELECT</div>
     <h2>Choose a diorama</h2>
     <div id="stageGrid"></div>
@@ -347,7 +373,7 @@
 
 <div class="overlay" id="ovTrans" aria-hidden="true">
   <div class="transCard">
-    <div class="tStage" id="transStage">STAGE 1 / 6</div>
+    <div class="tStage" id="transStage">STAGE 1 / 20</div>
     <div class="tName" id="transName">Morning Café</div>
     <div class="tMeta" id="transMeta">5 differences · 1:30</div>
   </div>
@@ -1399,6 +1425,231 @@ const STAGES = [
 ];
 
 /* ================================================================
+   STAGES 7–20 — themed dioramas from one parametric room builder.
+   Each theme sets palette, sign, window view, shelf goods and motif;
+   difference slots rotate so no two stages ask the same hunt.
+   Only the registered slots branch on v.
+   ================================================================ */
+function themeItem(c,x,y,s,type,col){
+  if(type==='book'){box(c,x-11*s,y-26*s,22*s,52*s,3*s,col);
+    ln(c,x-6*s,y-18*s,x+6*s,y-18*s,'rgba(255,255,255,.65)',3*s);
+    ln(c,x,y-26*s,x,y+26*s,'rgba(0,0,0,.25)',2.4*s);}
+  else if(type==='bottle'){box(c,x-4*s,y-34*s,8*s,14*s,2*s,col);
+    poly(c,[x-13*s,y+26*s,x-13*s,y-8*s,x-5*s,y-22*s,x+5*s,y-22*s,x+13*s,y-8*s,x+13*s,y+26*s],col);
+    box(c,x-8*s,y-2*s,16*s,14*s,2*s,'rgba(255,248,234,.9)',false);}
+  else if(type==='star'){poly(c,[x,y-28*s,x+8*s,y-9*s,x+27*s,y-8*s,x+12*s,y+4*s,
+    x+17*s,y+24*s,x,y+12*s,x-17*s,y+24*s,x-12*s,y+4*s,x-27*s,y-8*s,x-8*s,y-9*s],col);}
+  else if(type==='egg'){ell(c,x,y,19*s,26*s,col);
+    circ(c,x-6*s,y-8*s,4*s,'rgba(255,255,255,.75)',false);
+    circ(c,x+7*s,y+6*s,3.4*s,'rgba(255,255,255,.6)',false);}
+  else if(type==='gem'){poly(c,[x-22*s,y-14*s,x+22*s,y-14*s,x+12*s,y+24*s,x-12*s,y+24*s],col);
+    poly(c,[x-22*s,y-14*s,x,y-26*s,x+22*s,y-14*s],'rgba(255,255,255,.55)');
+    ln(c,x-22*s,y-14*s,x+22*s,y-14*s,'rgba(255,255,255,.7)',2.4*s);}
+  else if(type==='flower'){ln(c,x,y+26*s,x,y-2*s,'#3E9B5F',3.4*s);
+    leaf(c,x,y+14*s,20*s,-.5,'#57B877');
+    for(let i=0;i<6;i++){const a=i*Math.PI/3;
+      circ(c,x+Math.cos(a)*13*s,y-14*s+Math.sin(a)*13*s,9*s,col);}
+    circ(c,x,y-14*s,7*s,'#FFD66B');}
+  else{box(c,x-14*s,y-24*s,28*s,50*s,6*s,'#FFF6E4');
+    box(c,x-10*s,y-4*s,20*s,26*s,4*s,col,false);
+    box(c,x-12*s,y-32*s,24*s,10*s,3*s,'#8A5A33');}
+}
+const SLOT_DEFS = [
+  {id:'clock', x:105,y:108,r:42,label:'The wall clock shows a different time',area:'top-left wall'},
+  {id:'sign',  x:300,y:104,r:44,label:'The sign word changed',area:'the sign board'},
+  {id:'pot',   x:500,y:118,r:40,label:'The hanging pot changed colour',area:'top-right corner'},
+  {id:'shelf', x:110,y:228,r:38,label:'A shelf treasure changed colour',area:'the left shelf'},
+  {id:'pic',   x:300,y:232,r:38,label:'The picture motif changed colour',area:'the framed picture'},
+  {id:'view',  x:492,y:238,r:42,label:'The window motif changed',area:'the window view'},
+  {id:'gone',  x:140,y:338,r:38,label:'A counter treasure vanished',area:'the counter'},
+  {id:'panel', x:310,y:344,r:38,label:'The counter panel changed colour',area:'the counter front'},
+  {id:'cat',   x:478,y:330,r:42,label:'The window-seat cat vanished',area:'the window seat'},
+  {id:'rug',   x:210,y:472,r:44,label:'The rug changed colour',area:'the floor rug'},
+  {id:'crate', x:430,y:462,r:42,label:'A crate treasure vanished',area:'the floor crate'},
+];
+function themedStage(cfg, diffCount, rotate){
+  const order = SLOT_DEFS.map((_,i)=>SLOT_DEFS[(i+rotate)%SLOT_DEFS.length]);
+  const chosen = order.slice(0,diffCount);
+  const has = id => chosen.some(d=>d.id===id);
+  return { name:cfg.name, time:cfg.time, seed:cfg.seed, kind:cfg.kind,
+    diffs: chosen.map(d=>({x:d.x,y:d.y,r:d.r,label:d.label,area:d.area})),
+    draw(c,v){
+      const A=cfg.accent, B=cfg.accent2;
+      // wall + pattern + wainscot + floor
+      c.fillStyle=cfg.wall;c.fillRect(0,0,W,392);
+      if(cfg.pattern==='dots'){c.fillStyle='rgba(255,255,255,.16)';
+        for(let y=26;y<292;y+=42)for(let x=24+((y/42|0)%2)*21;x<W;x+=42){
+          c.beginPath();c.arc(x,y,4.5,0,6.29);c.fill();}}
+      else if(cfg.pattern==='stripes'){c.fillStyle='rgba(255,255,255,.10)';
+        for(let x=0;x<W;x+=52)c.fillRect(x,0,24,300);}
+      else if(cfg.pattern==='stars'){const r=rng(cfg.seed);
+        c.fillStyle='rgba(255,240,200,.5)';
+        for(let i=0;i<46;i++){const x=r()*W,y=r()*286,s=2+r()*3;
+          poly(c,[x,y-s,x+s*.4,y-s*.4,x+s,y,x+s*.4,y+s*.4,x,y+s,x-s*.4,y+s*.4,x-s,y,x-s*.4,y-s*.4],
+            'rgba(255,240,200,.55)',false);}}
+      else if(cfg.pattern==='planks'){c.strokeStyle='rgba(0,0,0,.13)';c.lineWidth=3;
+        for(let x=42;x<W;x+=64)ln(c,x,0,x,300,'rgba(0,0,0,.13)',3);}
+      c.fillStyle=cfg.wains;c.fillRect(0,300,W,92);
+      ln(c,0,300,W,300,'rgba(0,0,0,.28)',5);
+      for(let x=28;x<W;x+=56)ln(c,x,308,x,386,'rgba(0,0,0,.14)',3);
+      floorBoards(c,392,cfg.floor,'rgba(60,36,18,.4)');
+      // striped valance
+      for(let i=0;i<15;i++){c.fillStyle=i%2?A:'#FFF3DC';
+        c.beginPath();c.moveTo(i*40,0);c.lineTo(i*40+40,0);c.lineTo(i*40+40,26);
+        c.arc(i*40+20,26,20,0,Math.PI);c.closePath();c.fill();
+        c.strokeStyle=INK;c.lineWidth=2;c.stroke();}
+      // window with themed view — DIFF motif
+      const winShape = cfg.window;
+      box(c,398,140,164,220,winShape==='arch'?80:16,'#6B4A2E');
+      c.save();
+      if(winShape==='round'){c.beginPath();c.arc(480,248,76,0,6.29);c.clip();}
+      else rr(c,410,152,140,196,winShape==='arch'?70:10),c.clip();
+      const sky=c.createLinearGradient(0,140,0,360);
+      sky.addColorStop(0,cfg.sky[0]);sky.addColorStop(1,cfg.sky[1]);
+      c.fillStyle=sky;c.fillRect(398,140,164,220);
+      circ(c,442,190,20,'rgba(255,246,214,.95)',false);
+      glow(c,442,190,58,'rgba(255,230,160,.5)');
+      poly(c,[398,360,398,306,462,272,516,318,562,292,562,360],cfg.hill);
+      poly(c,[398,360,452,318,520,344,562,326,562,360],'rgba(0,0,0,.18)');
+      const motifCol = has('view')&&v===1 ? B : A;
+      tx(c,cfg.motif,492,238,54,motifCol);
+      ln(c,480,140,480,360,'#6B4A2E',7);ln(c,398,252,562,252,'#6B4A2E',7);
+      c.restore();
+      if(winShape==='round'){c.beginPath();c.arc(480,248,80,0,6.29);
+        c.strokeStyle='#6B4A2E';c.lineWidth=12;c.stroke();
+        c.strokeStyle=INK;c.lineWidth=2.5;c.stroke();}
+      box(c,392,354,176,18,8,'#8A5A33');
+      box(c,408,338,144,24,12,A);
+      for(let x=424;x<545;x+=24)ln(c,x,340,x,360,'rgba(255,255,255,.35)',4);
+      if(!(has('cat')&&v===1))catSit(c,478,306,.9,cfg.cat,'rgba(0,0,0,.28)');
+      // clock — DIFF time
+      shadow(c,108,152,40,7);
+      clockFace(c,105,108,42, has('clock')&&v===1?10:7, has('clock')&&v===1?45:15, A);
+      // sign board — DIFF word
+      shadow(c,302,164,86,7);
+      box(c,214,46,172,112,10,'#6B4A2E');box(c,224,56,152,92,6,cfg.signBg,false);
+      tx(c,cfg.sign,300,78,20,'#FFD66B');
+      tx(c,cfg.signSub,300,104,14,'#F3EAD2','center',700);
+      tx(c,has('sign')&&v===1?cfg.signB:cfg.signA,300,130,18,
+        has('sign')&&v===1?'#FFB3C1':'#F3EAD2','center',900);
+      // hanging plant — DIFF pot colour
+      ln(c,500,0,500,66,'rgba(60,44,28,.8)',3);
+      ln(c,500,66,478,96,'rgba(60,44,28,.8)',2.4);
+      ln(c,500,66,522,96,'rgba(60,44,28,.8)',2.4);
+      plantPot(c,500,118,.92, has('pot')&&v===1?'#1F9E8F':'#C96F4A');
+      // pendant lamps
+      pendant(c,196,196,A,true);
+      pendant(c,356,188,B,true);
+      // left shelf with themed goods — DIFF middle colour
+      box(c,34,256,156,10,4,'#6B4A2E');
+      const cols=[A,B,'#F5B841','#7FB5D5','#E88BB0'];
+      cols.forEach((col,i)=>{
+        const useCol = (i===2&&has('shelf')&&v===1)?'#2EE59D':col;
+        themeItem(c,56+i*28,228,.92,cfg.item,useCol);});
+      box(c,34,300,156,8,4,'#6B4A2E');
+      bookRow(c,44,300,7,cfg.seed,[A,B,'#F5B841','#7FB5D5','#FFF3DC'],40);
+      // framed picture — DIFF motif colour
+      box(c,252,196,96,74,7,'#6B4A2E');box(c,260,204,80,58,4,cfg.sky[0],false);
+      poly(c,[260,262,292,228,316,246,340,232,340,262],cfg.hill,false);
+      tx(c,cfg.motif,300,230,34,has('pic')&&v===1?B:A);
+      // counter
+      shadow(c,196,488,178,12);
+      box(c,34,368,324,16,6,'#8A5A33');
+      box(c,46,384,300,98,8,cfg.wains);
+      for(let x=66;x<340;x+=46)box(c,x,396,34,72,6,'rgba(0,0,0,.16)',false);
+      tx(c,'· '+cfg.sign+' ·',196,438,16,'rgba(255,243,220,.92)');
+      // counter treasure — DIFF vanish
+      ell(c,140,362,38,8,'#FFF6E4');
+      if(!(has('gone')&&v===1))themeItem(c,140,332,1.05,cfg.item,A);
+      cup(c,84,354,.92,B);
+      // counter machine — DIFF panel colour
+      box(c,268,296,84,72,10,'#C7CED6');box(c,268,296,84,18,8,'#8E99A6');
+      box(c,282,326,56,30,6,has('panel')&&v===1?B:A);
+      circ(c,310,341,9,'#FFF3DC');tx(c,cfg.motif,310,342,15,'#5E3D1E');
+      circ(c,282,306,5,'#33302B',false);circ(c,338,306,5,'#33302B',false);
+      // rug — DIFF colour (drawn before stools)
+      ell(c,210,476,102,20,has('rug')&&v===1?B:A);
+      ell(c,210,476,76,14,'rgba(255,243,220,.4)');
+      ell(c,210,476,48,9,'rgba(255,243,220,.35)');
+      for(const sx of[80,340]){
+        shadow(c,sx,518,30,7);
+        ln(c,sx-16,472,sx-20,514,'#5B4632',6);ln(c,sx+16,472,sx+20,514,'#5B4632',6);
+        ell(c,sx,466,30,10,B);ell(c,sx,462,30,10,A);}
+      // floor crate with treasures — DIFF one vanishes
+      shadow(c,452,512,76,10);
+      poly(c,[388,452,516,452,504,510,400,510],'#8A5A33');
+      for(const y of[470,488])ln(c,392,y,512,y,'rgba(0,0,0,.22)',4);
+      ln(c,430,452,424,510,'rgba(0,0,0,.22)',4);
+      ln(c,474,452,480,510,'rgba(0,0,0,.22)',4);
+      themeItem(c,414,438,.9,cfg.item,B);
+      if(!(has('crate')&&v===1))themeItem(c,452,432,1.0,cfg.item,A);
+      themeItem(c,490,438,.9,cfg.item,'#F5B841');
+      plantPot(c,560,484,.72,B);
+      finish(c,cfg.seed);
+    }};
+}
+const MORE_THEMES = [
+ {name:'Seaside Pier',kind:'Salt & sails',time:105,seed:707,wall:'#DFF2F4',wains:'#2E7D9B',
+  floor:'#D9B380',accent:'#E4573D',accent2:'#2A9D8F',sign:'PIER',signSub:'· EST. 1962 ·',
+  signA:'FERRY · 5',signB:'FERRY · 9',signBg:'#1D4E63',sky:['#BDEBFF','#FFF0C8'],hill:'#3E8FA8',
+  motif:'≋',item:'bottle',window:'round',pattern:'dots',cat:'#8A8F98'},
+ {name:'Book Nook',kind:'Quiet shelves',time:110,seed:808,wall:'#EFE3CE',wains:'#6B4A5E',
+  floor:'#B07B4F',accent:'#9B4A6B',accent2:'#2E7D6B',sign:'BOOKS',signSub:'· RARE & OLD ·',
+  signA:'POEMS',signB:'MAPS',signBg:'#3E2A3A',sky:['#FFE9C4','#FFC9A3'],hill:'#8A6B8F',
+  motif:'✦',item:'book',window:'arch',pattern:'stripes',cat:'#4A3A32'},
+ {name:'Toy Workshop',kind:'Wind-up wonders',time:115,seed:909,wall:'#FDEBD2',wains:'#C25E3A',
+  floor:'#C98D54',accent:'#E4573D',accent2:'#2E7CB1',sign:'TOYS',signSub:'· HAND MADE ·',
+  signA:'TRAINS',signB:'KITES',signBg:'#5E3320',sky:['#CDEFFF','#FFF3C4'],hill:'#7FB069',
+  motif:'★',item:'star',window:'rect',pattern:'dots',cat:'#E8913A'},
+ {name:'Flower Market',kind:'Petal & stem',time:120,seed:1010,wall:'#FDEEEF',wains:'#4E8F5B',
+  floor:'#D9B380',accent:'#E86A92',accent2:'#F5B841',sign:'BLOOM',signSub:'· FRESH DAILY ·',
+  signA:'ROSES · 6',signB:'ROSES · 8',signBg:'#37503C',sky:['#FFF3C4','#FFD9C4'],hill:'#7FB069',
+  motif:'✿',item:'flower',window:'arch',pattern:'dots',cat:'#FFF3DC'},
+ {name:'Mountain Cabin',kind:'Pine & ember',time:125,seed:1111,wall:'#E8DCC8',wains:'#5E4632',
+  floor:'#9B6B42',accent:'#C94F42',accent2:'#2E7D6B',sign:'CABIN',signSub:'· ALT 2,400 M ·',
+  signA:'COCOA',signB:'CIDER',signBg:'#3A2C20',sky:['#CFE8FF','#FFE9C4'],hill:'#5E7A8F',
+  motif:'▲',item:'jar',window:'rect',pattern:'planks',cat:'#6B4A2E'},
+ {name:'Aquarium Hall',kind:'Deep blue',time:130,seed:1212,wall:'#D9EEF7',wains:'#1D5E7A',
+  floor:'#8FB6C4',accent:'#2A9DCE',accent2:'#FF9E5C',sign:'AQUA',signSub:'· DEEP HALL ·',
+  signA:'SHARKS',signB:'RAYS',signBg:'#123A4E',sky:['#7ED0F2','#1D6E9B'],hill:'#155E7A',
+  motif:'≈',item:'egg',window:'round',pattern:'dots',cat:'#334155'},
+ {name:'Space Station',kind:'Orbit & stars',time:135,seed:1313,wall:'#2B3350',wains:'#3E4A6B',
+  floor:'#4A5578',accent:'#F5B841',accent2:'#38BDF8',sign:'ORBIT',signSub:'· DOCK 7 ·',
+  signA:'O₂ 98%',signB:'O₂ 91%',signBg:'#141B30',sky:['#10182E','#2B3A63'],hill:'#1C2745',
+  motif:'☾',item:'gem',window:'round',pattern:'stars',cat:'#C7CED6'},
+ {name:'Desert Camp',kind:'Sand & spice',time:140,seed:1414,wall:'#F7E3BC',wains:'#B4632E',
+  floor:'#E0B878',accent:'#D97B36',accent2:'#2A7D8F',sign:'OASIS',signSub:'· TEA & DATES ·',
+  signA:'MINT TEA',signB:'SAFFRON',signBg:'#5E3A1E',sky:['#FFE3A3','#FFB37A'],hill:'#D99A52',
+  motif:'☀',item:'bottle',window:'arch',pattern:'stripes',cat:'#D9A05C'},
+ {name:'Winter Lodge',kind:'Snow & cocoa',time:145,seed:1515,wall:'#EAF2F8',wains:'#7A4A3A',
+  floor:'#A97B54',accent:'#C94F42',accent2:'#3E7CB1',sign:'LODGE',signSub:'· SKI IN ·',
+  signA:'COCOA · 4',signB:'COCOA · 7',signBg:'#4E2E24',sky:['#D6ECFF','#FFF6E4'],hill:'#9FC4DE',
+  motif:'❄',item:'jar',window:'rect',pattern:'dots',cat:'#8A5A33'},
+ {name:'Japanese Garden',kind:'Stone & maple',time:150,seed:1616,wall:'#EFF3E2',wains:'#4E6B4A',
+  floor:'#C4B294',accent:'#D94F3D',accent2:'#2E7D6B',sign:'GARDEN',signSub:'· TEA HOUSE ·',
+  signA:'MATCHA',signB:'SENCHA',signBg:'#2E4630',sky:['#FFE9C4','#FFC9B8'],hill:'#6B9B6A',
+  motif:'✿',item:'flower',window:'arch',pattern:'planks',cat:'#F2E8D8'},
+ {name:'Pirate Cove',kind:'Gold & tide',time:155,seed:1717,wall:'#EFE0C4',wains:'#4A3A5E',
+  floor:'#B07B4F',accent:'#C9A227',accent2:'#C94F42',sign:'COVE',signSub:'· NO MAPS ·',
+  signA:'RUM · 3',signB:'RUM · 6',signBg:'#2E2438',sky:['#FFD9A3','#FF9E7A'],hill:'#3E6B7A',
+  motif:'☠',item:'gem',window:'round',pattern:'planks',cat:'#2B2118'},
+ {name:'Circus Tent',kind:'Ring & ribbon',time:160,seed:1818,wall:'#FDE8E8',wains:'#8F3A4A',
+  floor:'#D9A878',accent:'#E4573D',accent2:'#F5B841',sign:'CIRCUS',signSub:'· ONE NIGHT ·',
+  signA:'7 PM',signB:'9 PM',signBg:'#5E2430',sky:['#2B3350','#6B4A7A'],hill:'#3A2C4E',
+  motif:'★',item:'star',window:'arch',pattern:'stripes',cat:'#E8913A'},
+ {name:'Farm Barn',kind:'Hay & honey',time:170,seed:1919,wall:'#F7E8CE',wains:'#A83A32',
+  floor:'#C9A05C',accent:'#C94F42',accent2:'#7FB069',sign:'BARN',signSub:'· EGGS & HONEY ·',
+  signA:'EGGS · 12',signB:'EGGS · 10',signBg:'#5E2A24',sky:['#CDEFFF','#FFF0C8'],hill:'#7FB069',
+  motif:'☀',item:'egg',window:'rect',pattern:'planks',cat:'#B4632E'},
+ {name:'Candy Shop',kind:'Sugar & sparkle',time:180,seed:2020,wall:'#FDEAF4',wains:'#9B4A7A',
+  floor:'#E3B7D4',accent:'#E86AB0',accent2:'#38BDF8',sign:'CANDY',signSub:'· PICK & MIX ·',
+  signA:'FUDGE',signB:'TAFFY',signBg:'#5E2A4A',sky:['#FFE3F2','#C4ECFF'],hill:'#D48FC4',
+  motif:'♥',item:'gem',window:'arch',pattern:'dots',cat:'#FFF3DC'},
+];
+const MORE_COUNTS = [6,6,7,7,7,8,8,8,9,9,9,10,10,10];
+MORE_THEMES.forEach((cfg,i)=>STAGES.push(themedStage(cfg,MORE_COUNTS[i],i*3+1)));
+
+/* ================================================================
    ENGINE
    ================================================================ */
 const SS = 2;                       // scene supersample factor
@@ -1409,7 +1660,7 @@ const G = {
   screen:'title',                   // title|playing|paused|clear|over|stages|help|transition
   stage:0, found:new Set(), lives:3, score:0, stagePts:0,
   combo:0, comboUntil:0, maxCombo:0, timeLeft:0, hintsLeft:3, hintsUsed:0,
-  mistakes:0, stars:[0,0,0,0,0,0], muted:false, best:0,
+  mistakes:0, stars:Array(STAGES.length).fill(0), muted:false, best:0,
   helpFrom:'title', transTimer:0,
   cross:{x:300,y:270,side:0,show:false}, grid:false,
   fx:[], parts:[], floaters:[], wrongs:[], hintFx:null,
@@ -1427,8 +1678,8 @@ function serializeSave(){
 function applySave(raw){
   try{
     const s = JSON.parse(raw);
-    if(!s || !Array.isArray(s.stars) || s.stars.length!==6) return false;
-    G.stars = s.stars.map(v=>clamp(v|0,0,3));
+    if(!s || !Array.isArray(s.stars) || s.stars.length<1) return false;
+    G.stars = Array.from({length:STAGES.length},(_,i)=>clamp(s.stars[i]|0,0,3));
     G.best = Math.max(0, s.best|0);
     G.muted = !!s.muted;
     return true;
@@ -1510,7 +1761,7 @@ function fmtTime(s){ s=Math.max(0,Math.ceil(s));
 function setStatus(html){ $('statusText').innerHTML = html; }
 function syncHUD(popIdx){
   const st = STAGES[G.stage];
-  $('stageCapsule').textContent = 'STAGE '+(G.stage+1)+' / 6';
+  $('stageCapsule').textContent = 'STAGE '+(G.stage+1)+' / '+STAGES.length;
   $('stageName').textContent = st.name;
   $('stageStars').innerHTML = [1,2,3].map(i =>
     i<=G.stars[G.stage] ? '★' : '<span class="dim">★</span>').join('');
@@ -1572,7 +1823,7 @@ function startStage(i, animate){
   if(animate && !G.shot){
     // stage intro: twins slide in under a title card; clock waits
     G.screen = 'transition';
-    $('transStage').textContent = 'STAGE '+(i+1)+' / 6 · '+st.kind.toUpperCase();
+    $('transStage').textContent = 'STAGE '+(i+1)+' / '+STAGES.length+' · '+st.kind.toUpperCase();
     $('transName').textContent = st.name;
     $('transMeta').textContent = st.diffs.length+' differences · '+fmtTime(st.time)+' · ♥♥♥';
     const ov = $('ovTrans');
@@ -1608,7 +1859,7 @@ function toTitle(){
   $('titleResetBtn').textContent = 'Reset saved progress';
   G.resetArmed = false;
   $('titleStars').innerHTML = '<span style="color:#F5B841;font-weight:800">★ '+
-    earned+' / 18 stars collected</span>'+
+    earned+' / '+(STAGES.length*3)+' stars collected</span>'+
     (G.best ? '<span>Best score <b style="color:#F8FAFC">'+
       G.best.toLocaleString('en-US')+'</b> · saved on this device</span>' : '');
 }
@@ -1647,7 +1898,7 @@ function openStages(from){
   G.screen = 'stages'; G.stagesFrom = from;
   const earned = G.stars.reduce((a,b)=>a+b,0);
   $('stagesEyebrow').textContent =
-    'FREE SELECT' + (earned ? ' · ★ '+earned+' / 18' : '');
+    'FREE SELECT' + (earned ? ' · ★ '+earned+' / '+(STAGES.length*3) : '');
   buildStageGrid(); showOverlay('ovStages');
 }
 function pauseGame(){
@@ -1670,7 +1921,7 @@ function clearStage(){
   noteScore();
   G.screen = 'clear';
   $('clearTitle').textContent = st.name;
-  $('clearEyebrow').textContent = G.stage===5 ? 'ALL SIX DIORAMAS COMPLETE' : 'DIORAMA COMPLETE';
+  $('clearEyebrow').textContent = G.stage===STAGES.length-1 ? 'ALL TWENTY DIORAMAS COMPLETE' : 'DIORAMA COMPLETE';
   $('clearStars').innerHTML = [1,2,3].map(i =>
     i<=stars ? '★' : '<span class="dim">★</span>').join('');
   $('clearBreak').innerHTML =
@@ -1685,9 +1936,9 @@ function clearStage(){
       Math.round(100*st.diffs.length/(st.diffs.length+G.mistakes))+'%</b></div>'+
     '<div class="row total"><span>Total score</span><b>'+G.score.toLocaleString('en-US')+'</b></div>'+
     '<div class="row"><span style="color:#8B9BB4">★ Progress saved on this device</span><b style="color:#F5B841">'+
-      G.stars.reduce((a,b)=>a+b,0)+' / 18 ★</b></div>';
+      G.stars.reduce((a,b)=>a+b,0)+' / '+(STAGES.length*3)+' ★</b></div>';
   $('catalogue').innerHTML = st.diffs.map(d=>'<span>'+d.label+'</span>').join('');
-  $('nextBtn').textContent = G.stage===5 ? 'Play again from Stage 1' : 'Next diorama →';
+  $('nextBtn').textContent = G.stage===STAGES.length-1 ? 'Play again from Stage 1' : 'Next diorama →';
   showOverlay('ovClear');
   for(const d of st.diffs) burst(d.x,d.y);
   sndClear(); syncHUD();
@@ -2042,7 +2293,7 @@ $('titleResetBtn').addEventListener('click',()=>{
   if(!G.resetArmed){ G.resetArmed = true;
     $('titleResetBtn').textContent = 'Tap again to erase stars & best score';
     return; }
-  G.stars = [0,0,0,0,0,0]; G.best = 0; G.score = 0;
+  G.stars = Array(STAGES.length).fill(0); G.best = 0; G.score = 0;
   saveProgress(); sndClick(); toTitle();
 });
 $('titleStagesBtn').addEventListener('click',()=>{ sndClick(); openStages('title'); });
@@ -2067,7 +2318,7 @@ $('pauseHelpBtn').addEventListener('click',()=>{ sndClick(); openHelp('paused');
 $('pauseStagesBtn').addEventListener('click',()=>{ sndClick(); openStages('paused'); });
 $('pauseMenuBtn').addEventListener('click',()=>{ sndClick(); toTitle(); });
 $('nextBtn').addEventListener('click',()=>{ sndClick();
-  startStage(G.stage===5 ? 0 : G.stage+1, true); });
+  startStage(G.stage===STAGES.length-1 ? 0 : G.stage+1, true); });
 $('clearReplayBtn').addEventListener('click',()=>{ sndClick(); startStage(G.stage,true); });
 $('clearStagesBtn').addEventListener('click',()=>{ sndClick(); openStages('clear'); });
 $('clearMenuBtn').addEventListener('click',()=>{ sndClick(); toTitle(); });
@@ -2114,7 +2365,7 @@ if(params.has('shot')){
   }else if(mode==='pause'){
     startStage(2); markAt(118,298,0,true); pauseGame();
   }else if(mode==='stages'){
-    G.stars = [3,2,0,0,0,0]; openStages('title');
+    G.stars = Array(STAGES.length).fill(0); G.stars[0]=3; G.stars[1]=2; openStages('title');
   }else if(mode==='over'){
     startStage(3); G.found = new Set([0,1,2,3,4]); G.lives = 0;
     gameOver('lives');
@@ -2131,7 +2382,7 @@ if(params.has('shot')){
   }
 }
 if(params.has('stage')){
-  const n = clamp(parseInt(params.get('stage'),10)||1,1,6);
+  const n = clamp(parseInt(params.get('stage'),10)||1,1,STAGES.length);
   startStage(n-1);
 }
 if(params.has('audit')){
@@ -2191,7 +2442,7 @@ if(params.has('test')){
   const ok = (name,cond)=>out.push((cond?'PASS':'FAIL')+' '+name);
   // registry audit: counts, spacing, bounds
   const counts = STAGES.map(s=>s.diffs.length).join(',');
-  ok('diff counts 5,6,7,8,9,10 -> '+counts, counts==='5,6,7,8,9,10');
+  ok('20 stages, diff counts -> '+counts, STAGES.length===20 && counts==='5,6,7,8,9,10,6,6,7,7,7,8,8,8,9,9,9,10,10,10');
   let spacing=true, bounds=true;
   for(const st of STAGES) st.diffs.forEach((d,i)=>{
     if(d.x<24||d.x>W-24||d.y<24||d.y>H-24) bounds=false;
@@ -2220,8 +2471,8 @@ if(params.has('test')){
   ok('three wrongs end the stage', G.lives===0);
   // every stage renders both variants without throwing
   let renderOk = true;
-  try{ for(let i=0;i<6;i++) renderScenes(i); }catch(e){ renderOk=false; }
-  ok('all 12 twin scenes render', renderOk);
+  try{ for(let i=0;i<STAGES.length;i++) renderScenes(i); }catch(e){ renderOk=false; }
+  ok('all 40 twin scenes render', renderOk);
   // combo ladder: 100,150,200,250,300,300 within the chain window
   startStage(5); const s0=G.score; let ladderOk=true;
   const expect=[100,150,200,250,300,300];
@@ -2237,7 +2488,7 @@ if(params.has('test')){
   // bot playthrough: every stage, offset clicks, flawless stars
   let botOk = true;
   const brng = rng(42);
-  for(let si=0; si<6; si++){
+  for(let si=0; si<STAGES.length; si++){
     startStage(si);
     for(const d of STAGES[si].diffs){
       const ox=(brng()-.5)*d.r*.9, oy=(brng()-.5)*d.r*.9;
@@ -2248,14 +2499,14 @@ if(params.has('test')){
     if(G.stars[si]!==3) botOk=false;
     if(G.score-before !== Math.ceil(tl)*10+300) botOk=false;
   }
-  ok('bot clears all 6 stages, 3 stars, bonus math', botOk);
+  ok('bot clears all 20 stages, 3 stars, bonus math', botOk);
   // render performance: 12 scenes + 240 panel frames
   const t0=performance.now();
-  for(let i=0;i<6;i++) renderScenes(i);
+  for(let i=0;i<STAGES.length;i++) renderScenes(i);
   startStage(5);
   for(let i=0;i<240;i++){ drawPanel(0); drawPanel(1); }
   const perfMs = performance.now()-t0;
-  ok('render perf '+perfMs.toFixed(0)+'ms for 12 scenes + 480 frames', perfMs<4000);
+  ok('render perf '+perfMs.toFixed(0)+'ms for 40 scenes + 480 frames', perfMs<6000);
   // real keyboard events through the handler
   startStage(0);
   const key = k => window.dispatchEvent(new KeyboardEvent('keydown',{key:k}));
@@ -2270,13 +2521,14 @@ if(params.has('test')){
   ok('keyboard events: space/hint/pause/resume/tab/grid',
      kbMark&&kbHint&&kbPause&&kbResume&&kbTab&&kbGrid);
   // completeness: save round-trip, help flow, transition, menu return
-  G.stars = [3,2,1,0,0,0]; G.best = 4321; G.muted = true;
+  G.stars = Array(STAGES.length).fill(0); G.stars[0]=3; G.stars[1]=2; G.stars[2]=1; G.best = 4321; G.muted = true;
   const saved = serializeSave();
-  G.stars = [0,0,0,0,0,0]; G.best = 0; G.muted = false;
+  G.stars = Array(STAGES.length).fill(0); G.best = 0; G.muted = false;
   ok('save round-trip stars/best/mute',
-     applySave(saved) && G.stars.join()=== '3,2,1,0,0,0' && G.best===4321 && G.muted);
-  ok('corrupt save rejected', !applySave('{"stars":[9]}') && !applySave('nope'));
-  G.stars = [0,0,0,0,0,0]; G.best = 0; G.muted = false;
+     applySave(saved) && G.stars.slice(0,3).join()==='3,2,1' && G.stars.length===STAGES.length && G.best===4321 && G.muted);
+  ok('corrupt save rejected', !applySave('{"stars":"x"}') && !applySave('nope'));
+  ok('old 6-stage save migrates', applySave('{"stars":[3,3,3,3,3,3],"best":99}') && G.stars.length===20 && G.stars[5]===3 && G.stars[19]===0);
+  G.stars = Array(STAGES.length).fill(0); G.best = 0; G.muted = false;
   startStage(0); openHelp('playing');
   const helpOn = G.screen==='help' && $('ovHelp').classList.contains('show');
   closeHelp();
@@ -2287,9 +2539,9 @@ if(params.has('test')){
   finishTransition();
   ok('stage transition card, input held, then plays',
      transOn && transBlocks && G.screen==='playing');
-  G.stars = [3,0,0,0,0,0];
+  G.stars = Array(STAGES.length).fill(0); G.stars[0]=3;
   ok('continue points at first uncleared stage', nextUncleared()===1);
-  G.stars = [0,0,0,0,0,0];
+  G.stars = Array(STAGES.length).fill(0);
   toTitle();
   ok('return to main menu', G.screen==='title' && $('ovTitle').classList.contains('show'));
   const res = performance.getEntriesByType('resource').length;

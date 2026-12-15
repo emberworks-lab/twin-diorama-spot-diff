@@ -149,3 +149,24 @@ build follows.
   clear/reload persistence/mute/reset/transition skip), a full
   six-stage playthrough with transitions, and all four 1280×720
   screenshots regenerated and viewed full-size + 320px thumbnails.
+
+## Round 7 — vertical menu + 20 stages (Aaron's request)
+- Main menu rebuilt as a vertical stack: narrower card, eyebrow → title →
+  subtitle → 2×2 rule chips → full-width primary button → two secondary
+  buttons → star progress / reset → key hints. Verified fresh, with saved
+  progress (Continue + stars fit 720p) and at 390px wide.
+- Fourteen new themed stages (7–20): seaside pier, book nook, toy
+  workshop, flower market, mountain cabin, aquarium hall, space station,
+  desert camp, winter lodge, Japanese garden, pirate cove, circus tent,
+  farm barn, candy shop. One parametric room builder (palette, sign,
+  window view, shelf goods, motif) with rotating difference slots;
+  counts 6,6,7,7,7,8,8,8,9,9,9,10,10,10 and longer clocks — 157
+  differences across 20 dioramas, 60 stars to collect.
+- Stage select is now a 5-column scrolling grid; progress save migrates
+  old 6-stage saves by padding, never wiping stars.
+- Pixel audit ALL PASS on all 20 stages (caught and fixed: rug change
+  split by stools into stray clusters, an anchor glyph that ignored fill
+  colour, a too-similar pot recolour). Self-test ALL PASS incl. bot
+  clearing all 20 stages with 3 stars and old-save migration.
+- All four 1280×720 screenshots regenerated and viewed full-size +
+  320px thumbnails; new-stage contact sheet and stage select viewed.
