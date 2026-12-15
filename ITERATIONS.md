@@ -122,3 +122,29 @@ build follows.
 - Final screenshot set regenerated from the final code and each of the
   four viewed: title over the café twins, stage-1 play with combo,
   stage-6 ramen with hint sonar, and the 3-star clear card.
+
+## Round 6 — completeness pass (Aaron's menu/help/transition rule)
+- Independent how-to-play page: worked café-clock example with both
+  twins ringed, five numbered steps (click either panel, hearts, combo,
+  sonar hints, star rules, keyboard). Reachable from the main menu,
+  pause card and HUD (? Help / ? key); opening it mid-stage freezes the
+  clock and Back returns to the exact prior screen.
+- Stage transition: twins slide in from opposite sides under a title
+  card (stage, kind, difference count, time, hearts) for ~1s while the
+  clock waits; any key or panel click skips it. Reduced-motion safe.
+- Return to main menu from HUD, pause, clear and game-over cards.
+- Progress save in localStorage: per-stage stars, best score and mute
+  persist across reloads; the menu button becomes "Continue — Stage N"
+  at the first uncleared diorama, shows stars/best, and offers a
+  two-tap reset. Corrupt saves are rejected; shot/test/audit modes
+  never read or write the save.
+- Fixes found by looking: help card buttons were cut off at 720p
+  (twins/steps shrunk until the whole card fits), help twins overflowed
+  a 390px phone (responsive width), and the new HUD buttons made the
+  status line overlap the key hints at 1280px (hints now hide <1420px).
+- Verified on the delivered file: self-test ALL PASS (incl. save
+  round-trip, help flow, transition input hold, continue target, menu
+  return), pixel audit ALL PASS, CDP real-click flows (help/pause/menu/
+  clear/reload persistence/mute/reset/transition skip), a full
+  six-stage playthrough with transitions, and all four 1280×720
+  screenshots regenerated and viewed full-size + 320px thumbnails.

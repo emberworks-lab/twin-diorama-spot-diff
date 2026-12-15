@@ -21,14 +21,19 @@ HUD never costs a life. Three hearts, a per-stage countdown, chain finds
 within eight seconds to build a ×1.5–×3 combo, three sonar hints per
 stage (−50 points each, they ping the neighbourhood rather than the exact
 spot), flawless and time bonuses, and a 1–3 star rating per diorama.
-Stages are freely selectable, so later rooms are one click away.
+Stages are freely selectable, so later rooms are one click away. The
+main menu continues at your first uncleared diorama, a full how-to-play
+page (with a worked example) is one click or `?` key away from the menu,
+pause and HUD, stage intros slide the twins in under a title card, and
+every screen can return to the main menu. Stars, best score and the mute
+setting persist in `localStorage` on this device.
 
 Fully keyboard playable: WASD/arrows move a crosshair that mirrors as a
 ghost on the twin panel (Shift for precision), Tab switches sides, 1–9
 jumps between nine-grid cells, G shows the grid, Space marks, H hints,
 P pauses, R replays, M mutes. Sound is synthesised in WebAudio — a
 marimba pentatonic that climbs with your combo. No network, no fonts, no
-storage, no libraries: open `game/index.html` and play. `?stage=1..6`
+libraries: open `game/index.html` and play. `?stage=1..6`
 deep-links a stage, `?test=1` runs the in-page self-test (registry audit,
 simulated clicks, combo ladder, bot playthrough, zero external
 resources) and `?audit=1` pixel-audits both twins of every stage to
