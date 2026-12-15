@@ -123,7 +123,8 @@ build follows.
   four viewed: title over the café twins, stage-1 play with combo,
   stage-6 ramen with hint sonar, and the 3-star clear card.
 
-## Round 6 — completeness pass (Aaron's menu/help/transition rule)
+## Round 6 — 08:26–08:46 UTC (20 min) completeness pass
+(Aaron's menu/help/transition rule)
 - Independent how-to-play page: worked café-clock example with both
   twins ringed, five numbered steps (click either panel, hearts, combo,
   sonar hints, star rules, keyboard). Reachable from the main menu,
