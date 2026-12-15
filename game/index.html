@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F141D'/%3E%3Crect x='7' y='14' width='22' height='36' rx='5' fill='%23F4EFE6'/%3E%3Crect x='35' y='14' width='22' height='36' rx='5' fill='%23F4EFE6'/%3E%3Ccircle cx='18' cy='32' r='6' fill='none' stroke='%232EE59D' stroke-width='3.4'/%3E%3Ccircle cx='46' cy='32' r='6' fill='none' stroke='%23F5B841' stroke-width='3.4'/%3E%3C/svg%3E">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
+  html,body{height:100%;width:100%;max-width:100dvw;overflow-x:clip}
   body{
     font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
     background:#0F141D;color:#F8FAFC;overflow:hidden;
@@ -18,9 +18,9 @@
     -webkit-text-size-adjust:100%;text-size-adjust:100%;
     -webkit-tap-highlight-color:transparent;overscroll-behavior:none;
   }
-  #app{display:flex;flex-direction:column;height:100vh;height:100svh;height:100dvh}
+  #app{display:flex;flex-direction:column;width:100%;max-width:100dvw;min-width:0;overflow:hidden;height:100vh;height:100svh;height:100dvh}
   /* ---------- top / bottom bars ---------- */
-  .bar{background:#171E2B;display:flex;align-items:center;padding:0 16px;gap:14px;flex:none;z-index:5}
+  .bar{background:#171E2B;display:flex;align-items:center;padding:0 16px;gap:14px;flex:none;z-index:5;min-width:0;max-width:100%}
   #topbar{height:60px;border-bottom:1px solid #283449}
   #botbar{height:64px;border-top:1px solid #283449}
   .bar .left{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
@@ -85,40 +85,45 @@
   .panel.shake{animation:shake .32s ease}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
   /* ---------- overlays ---------- */
-  .overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:20;
+  .overlay{position:fixed;inset:0;width:100dvw;max-width:100dvw;overflow:hidden;
+    display:none;align-items:center;justify-content:center;z-index:20;
     background:rgba(8,12,20,.30);backdrop-filter:blur(2.5px);-webkit-backdrop-filter:blur(2.5px);padding:18px}
   .overlay.show{display:flex}
   .card{background:rgba(20,27,41,.94);border:1px solid #334155;border-radius:22px;
     padding:30px 38px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6);
-    max-width:680px;width:100%;animation:rise .35s ease;max-height:calc(100dvh - 36px);overflow:auto}
+    width:min(100%,calc(100dvw - 24px));max-width:min(680px,calc(100dvw - 24px));
+    min-width:0;animation:rise .35s ease;max-height:calc(100dvh - 36px);
+    overflow-y:auto;overflow-x:hidden}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   .eyebrow{font-size:12px;font-weight:900;letter-spacing:.34em;color:#F5B841;margin-bottom:8px}
   h1{font-size:52px;font-weight:900;letter-spacing:.01em;line-height:1.02}
   h1 .gold{color:#F5B841}
   h2{font-size:34px;font-weight:900}
-  .sub{color:#A9BAD2;font-size:16px;line-height:1.5;margin:12px auto 4px;max-width:520px}
-  .rulesRow{display:flex;gap:10px;justify-content:center;margin:18px 0 4px;flex-wrap:wrap}
+  .sub{color:#A9BAD2;font-size:16px;line-height:1.5;margin:12px auto 4px;max-width:min(520px,100%);overflow-wrap:break-word}
+  .rulesRow{display:flex;gap:10px;justify-content:center;margin:18px 0 4px;flex-wrap:wrap;min-width:0;max-width:100%}
   .ruleChip{background:#0F141D;border:1px solid #283449;border-radius:12px;padding:8px 14px;
-    font-size:13px;font-weight:700;color:#CBD5E1}
+    font-size:13px;font-weight:700;color:#CBD5E1;min-width:0;max-width:100%}
   .ruleChip b{color:#F5B841}
   .bigBtn{background:#F5B841;color:#241A05;border:none;border-radius:999px;padding:15px 44px;
     font-size:19px;font-weight:900;letter-spacing:.02em;box-shadow:0 10px 28px rgba(245,184,65,.35)}
   .bigBtn:hover{background:#FFC95E}
-  .btnRow{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap;align-items:center}
+  .btnRow{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
   .ghostBtn{background:transparent;border:1px solid #475569;color:#E2E8F0;border-radius:999px;
     padding:13px 28px;font-size:16px;font-weight:800}
   .ghostBtn:hover{border-color:#F5B841;color:#F5B841}
-  .footKeys{margin-top:18px;font-size:12.5px;color:#8B9BB4;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .footKeys{margin-top:18px;font-size:12.5px;color:#8B9BB4;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;min-width:0;max-width:100%}
+  .footKeys>*{min-width:0;max-width:100%;overflow-wrap:break-word}
   /* main menu — vertical stack, one clear hierarchy */
-  #ovTitle .card{max-width:500px;padding:34px 44px 26px}
+  #ovTitle .card{max-width:min(500px,calc(100dvw - 24px));padding:34px 44px 26px}
   #ovTitle h1{font-size:54px}
-  #ovTitle .sub{max-width:402px;font-size:15.5px}
+  #ovTitle .sub{max-width:min(402px,100%);font-size:15.5px}
   #ovTitle .rulesRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;
-    margin:16px auto 0;max-width:412px;width:100%}
+    margin:16px auto 0;max-width:min(412px,100%);width:100%}
   #ovTitle .ruleChip{padding:7px 10px;font-size:12.5px;white-space:nowrap;
     overflow:hidden;text-overflow:ellipsis}
   .menuStack{display:flex;flex-direction:column;gap:11px;
-    width:min(344px,100%);margin:22px auto 0}
+    width:min(344px,100%);max-width:100%;min-width:0;margin:22px auto 0}
+  .menuStack>*{min-width:0;max-width:100%}
   .menuStack .bigBtn{width:100%;padding:16px 18px;font-size:20px;line-height:1.15}
   .menuStack .ghostBtn{width:100%;padding:12px 18px;font-size:15.5px;
     background:rgba(15,20,29,.55)}
@@ -130,11 +135,11 @@
   #titleResetRow .ghostBtn:hover{color:#FF5C6C}
   #ovTitle .footKeys:last-child{margin-top:14px}
   /* help / tutorial */
-  #ovHelp .card{max-width:760px;padding:18px 34px}
+  #ovHelp .card{max-width:min(760px,calc(100dvw - 24px));padding:18px 34px}
   #ovHelp h2{font-size:29px}
-  .helpTwins{display:flex;gap:16px;justify-content:center;margin:10px 0 2px}
-  .helpTwin{background:#F4EFE6;padding:6px;border-radius:13px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
-  .helpTwin canvas{display:block;width:198px;aspect-ratio:600/540;border-radius:8px}
+  .helpTwins{display:flex;gap:16px;justify-content:center;margin:10px 0 2px;min-width:0;max-width:100%}
+  .helpTwin{background:#F4EFE6;padding:6px;border-radius:13px;box-shadow:0 10px 26px rgba(0,0,0,.45);min-width:0;max-width:calc(50% - 8px)}
+  .helpTwin canvas{display:block;width:198px;max-width:100%;aspect-ratio:600/540;border-radius:8px}
   .helpTwin figcaption{color:#3B2F23;font-size:12px;font-weight:800;letter-spacing:.1em;padding:5px 0 2px}
   .helpSteps{text-align:left;margin:10px auto 2px;max-width:620px;display:grid;gap:6px}
   .helpSteps li{list-style:none;display:flex;gap:11px;align-items:flex-start;
@@ -147,6 +152,7 @@
   /* stage transition */
   #ovTrans{background:rgba(8,12,20,.18);backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;z-index:30}
   #ovTrans .transCard{text-align:center;animation:transIn .95s ease both;
+    min-width:0;max-width:calc(100dvw - 24px);overflow-wrap:break-word;
     background:rgba(10,15,24,.55);border:1px solid rgba(245,184,65,.35);
     border-radius:22px;padding:20px 46px 22px;backdrop-filter:blur(3px)}
   #ovTrans .tStage{font-size:14px;font-weight:900;letter-spacing:.42em;color:#F5B841;
@@ -161,10 +167,10 @@
   @keyframes enterL{from{opacity:0;transform:translateX(-56px) rotate(-1.2deg)}to{opacity:1;transform:none}}
   @keyframes enterR{from{opacity:0;transform:translateX(56px) rotate(1.2deg)}to{opacity:1;transform:none}}
   /* stage select */
-  #stageGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px;
+  #stageGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px;min-width:0;max-width:100%;
     max-height:calc(100dvh - 215px);overflow-y:auto;padding:2px 6px 6px 2px;
     scrollbar-width:thin;scrollbar-color:#475569 transparent}
-  #ovStages .card{padding:22px 26px;max-width:980px}
+  #ovStages .card{padding:22px 26px;max-width:min(980px,calc(100dvw - 24px))}
   #ovStages h2{font-size:28px}
   .stageCard{background:#0F141D;border:1px solid #283449;border-radius:16px;padding:8px;cursor:pointer;text-align:left;color:#F8FAFC}
   .stageCard:hover{border-color:#F5B841}
@@ -181,7 +187,7 @@
   .breakdown .row{display:flex;justify-content:space-between;padding:6px 4px;border-bottom:1px dashed #283449;color:#CBD5E1}
   .breakdown .row.total{border-bottom:none;font-weight:900;color:#F8FAFC;font-size:17px}
   .breakdown .row b{font-variant-numeric:tabular-nums}
-  #catalogue{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;text-align:left;
+  #catalogue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 22px;text-align:left;min-width:0;max-width:100%;
     margin:16px auto 2px;max-width:520px;font-size:13.5px;color:#A9BAD2}
   #catalogue span::before{content:"✓ ";color:#2EE59D;font-weight:900}
   #testOut{position:fixed;left:10px;bottom:74px;z-index:50;background:#000;color:#7CFC9A;
@@ -208,8 +214,8 @@
     #stageCapsule,#stageStars,#scoreLabel,#scoreWrap,#timeTrack{display:none}
     .bar .left{flex:0 1 auto;gap:6px}
     .bar .right{flex:none;gap:8px}
-    #stageName{font-size:15px;max-width:150px;overflow:hidden;text-overflow:ellipsis}
-    #dots{gap:3px}.dot{width:9px;height:9px;border-width:1.5px}
+    #stageName{font-size:15px;max-width:92px;overflow:hidden;text-overflow:ellipsis}
+    #dots{gap:2px;min-width:0;flex:0 1 auto;overflow:hidden}.dot{width:8px;height:8px;border-width:1.5px;flex:none}
     #comboPill{position:fixed;top:calc(60px + env(safe-area-inset-top));left:50%;
       transform:translateX(-50%);z-index:15;min-width:78px;padding:3px 10px 5px}
     #comboText{font-size:12.5px}
@@ -220,19 +226,19 @@
     #stageWrap{flex-direction:column;gap:10px;
       padding:8px calc(8px + env(safe-area-inset-right)) 8px calc(8px + env(safe-area-inset-left))}
     #divider{display:none}
-    .panel{padding:6px;border-radius:14px;
+    .panel{padding:6px;border-radius:14px;max-width:calc(100dvw - 16px);
       width:min(96vw,calc((100dvh - 196px)*.5555));
-      width:min(100cqw,calc((100cqh - 12px)*.5555),640px)}
+      width:min(100cqw,calc((100cqh - 12px)*.5555),640px,calc(100dvw - 16px))}
     #botbar{height:auto;flex-wrap:wrap;gap:6px;
       padding:6px calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
     #statusText{order:-1;flex-basis:100%;font-size:13.5px;line-height:1.25;padding:0}
-    #botbar .right{flex:1;gap:6px;justify-content:space-between}
-    .pillBtn{flex:1;justify-content:center;padding:8px 2px;font-size:12.5px;min-height:44px;gap:4px}
+    #botbar .right{flex:1;gap:6px;justify-content:space-between;min-width:0;width:100%}
+    .pillBtn{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;justify-content:center;padding:8px 2px;font-size:12.5px;min-height:44px;gap:4px}
     h1{font-size:38px}h2{font-size:27px}
     .overlay{padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
     .card{padding:22px;max-height:calc(100dvh - 24px)}
-    #ovTitle .card{padding:24px 20px 20px}
-    #ovTitle h1{font-size:40px}
+    #ovTitle .card{padding:24px 20px 20px;width:min(100%,calc(100dvw - 24px));max-width:calc(100dvw - 24px)}
+    #ovTitle h1{font-size:min(40px,10.2vw);overflow-wrap:break-word}
     #ovTitle .ruleChip{font-size:11.5px;padding:7px 6px}
     .menuStack .bigBtn{font-size:18px;padding:14px}
     .btnRow{gap:9px}
@@ -401,7 +407,7 @@
 </div>
 
 <div class="overlay" id="ovPause">
-  <div class="card" style="max-width:440px">
+  <div class="card" style="max-width:min(440px,calc(100dvw - 24px))">
     <div class="eyebrow">PAUSED</div>
     <h2>Taking a breath</h2>
     <p class="sub">The twins wait patiently. The clock is stopped.</p>
@@ -432,7 +438,7 @@
 </div>
 
 <div class="overlay" id="ovOver">
-  <div class="card" style="max-width:480px">
+  <div class="card" style="max-width:min(480px,calc(100dvw - 24px))">
     <div class="eyebrow" style="color:#FF5C6C">OUT OF LUCK</div>
     <h2 id="overTitle">Time's up!</h2>
     <p class="sub" id="overSub"></p>

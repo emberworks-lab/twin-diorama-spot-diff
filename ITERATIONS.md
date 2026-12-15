@@ -211,3 +211,19 @@ build follows.
   stage grid 3 columns there.
 - `#app` height falls back 100vh → 100svh → 100dvh for older mobile
   browsers. Verified by eye (title + play) at every size above.
+
+## Round 10 — iPhone 16 menu clipping fix
+- Aaron's 393×852 device-emulation screenshot showed the title card's
+  right edge cropped (buttons/subtitle running off-screen). Hardened
+  every overlay: cards now `width:min(100%,calc(100dvw - 24px))` with
+  matching max-width caps (title/help/stages/pause/over inline styles
+  included), `min-width:0` on card/chips/menu stack/buttons/foot keys,
+  overlay pinned to 100dvw with overflow hidden, html/body/#app capped
+  at 100dvw. Portrait top bar stage name/dots and bottom pill buttons
+  can now shrink instead of forcing overflow.
+- Verified with CDP device emulation + saved progress (best 550):
+  393×852 card 12→381px (369 wide), chips/buttons 33→360px;
+  390×844 card 12→378px (366 wide), chips/buttons 33→357px;
+  all five other overlay cards identical bounds, scrollWidth ==
+  clientWidth, document width == viewport. Screenshots eyeballed.
+  Self-test ALL PASS, pixel audit ALL PASS.
