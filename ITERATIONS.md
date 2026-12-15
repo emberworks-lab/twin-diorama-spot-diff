@@ -198,3 +198,16 @@ build follows.
   844×390 (title/play/stages) and 667×375, plus 1280×720 desktop
   regression; self-test ALL PASS, pixel audit ALL PASS. Mobile renders
   saved as `screenshots/mobile-*.jpg`.
+
+## Round 9 — true screen-fit sizing
+- Panels now size from the stage area itself (container query units
+  cqw/cqh) instead of viewport guesses that reserved too much bar
+  height: 360×740 panels 302→319px, 390×844 360→374px (full width),
+  412×915 396px full width, landscape 844×390 291→302px, 915×412
+  316→327px. No overflow at 320×568 / 360×740 / 390×844 / 412×915 /
+  740×360 / 844×390 / 915×412 (doc size == viewport, panels inside).
+- Portrait stacking now covers tablets too (≤900px portrait): 768×1024
+  twins stack at 477px instead of side-by-side 342px with dead space;
+  stage grid 3 columns there.
+- `#app` height falls back 100vh → 100svh → 100dvh for older mobile
+  browsers. Verified by eye (title + play) at every size above.

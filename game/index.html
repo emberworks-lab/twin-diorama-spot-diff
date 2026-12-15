@@ -18,7 +18,7 @@
     -webkit-text-size-adjust:100%;text-size-adjust:100%;
     -webkit-tap-highlight-color:transparent;overscroll-behavior:none;
   }
-  #app{display:flex;flex-direction:column;height:100dvh}
+  #app{display:flex;flex-direction:column;height:100vh;height:100svh;height:100dvh}
   /* ---------- top / bottom bars ---------- */
   .bar{background:#171E2B;display:flex;align-items:center;padding:0 16px;gap:14px;flex:none;z-index:5}
   #topbar{height:60px;border-bottom:1px solid #283449}
@@ -72,14 +72,15 @@
   #statusText .good{color:#2EE59D}#statusText .bad{color:#FF5C6C}#statusText .hinty{color:#38BDF8}
   /* ---------- stage ---------- */
   #stageWrap{flex:1;display:flex;align-items:center;justify-content:center;gap:26px;
-    padding:14px 18px;position:relative;min-height:0}
+    padding:14px 18px;position:relative;min-height:0;container-type:size}
   #divider{width:0;align-self:stretch;border-left:2px dashed #283449;flex:none;position:relative}
   #dividerBadge{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);
     width:34px;height:34px;border-radius:50%;background:#171E2B;border:1px solid #334155;
     color:#F5B841;font-size:17px;display:flex;align-items:center;justify-content:center}
   .panel{background:#F4EFE6;padding:8px;border-radius:16px;flex:none;
     box-shadow:0 18px 44px rgba(0,0,0,.5),0 3px 10px rgba(0,0,0,.4);
-    width:min(760px,calc((100dvh - 152px)*1.1111),calc(50vw - 42px))}
+    width:min(760px,calc((100dvh - 152px)*1.1111),calc(50vw - 42px));
+    width:min(760px,calc((100cqh - 2px)*1.1111),calc(50cqw - 42px))}
   .panel canvas{display:block;width:100%;aspect-ratio:600/540;border-radius:9px;cursor:crosshair;touch-action:none}
   .panel.shake{animation:shake .32s ease}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
@@ -201,13 +202,13 @@
     .ghostBtn,.bigBtn{min-height:48px}
   }
   /* ---------- phones, portrait: twins stacked, one-row bars ---------- */
-  @media (max-width:680px) and (orientation:portrait){
+  @media (max-width:900px) and (orientation:portrait){
     #topbar{height:auto;min-height:54px;flex-wrap:nowrap;gap:8px;
       padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left))}
     #stageCapsule,#stageStars,#scoreLabel,#scoreWrap,#timeTrack{display:none}
     .bar .left{flex:0 1 auto;gap:6px}
     .bar .right{flex:none;gap:8px}
-    #stageName{font-size:15px;max-width:124px;overflow:hidden;text-overflow:ellipsis}
+    #stageName{font-size:15px;max-width:150px;overflow:hidden;text-overflow:ellipsis}
     #dots{gap:3px}.dot{width:9px;height:9px;border-width:1.5px}
     #comboPill{position:fixed;top:calc(60px + env(safe-area-inset-top));left:50%;
       transform:translateX(-50%);z-index:15;min-width:78px;padding:3px 10px 5px}
@@ -220,7 +221,8 @@
       padding:8px calc(8px + env(safe-area-inset-right)) 8px calc(8px + env(safe-area-inset-left))}
     #divider{display:none}
     .panel{padding:6px;border-radius:14px;
-      width:min(96vw,calc((100dvh - 196px)*.5555))}
+      width:min(96vw,calc((100dvh - 196px)*.5555));
+      width:min(100cqw,calc((100cqh - 12px)*.5555),640px)}
     #botbar{height:auto;flex-wrap:wrap;gap:6px;
       padding:6px calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
     #statusText{order:-1;flex-basis:100%;font-size:13.5px;line-height:1.25;padding:0}
@@ -254,6 +256,11 @@
     #ovTrans .tName{font-size:36px}
     #ovTrans .transCard{padding:16px 24px;max-width:92vw}
   }
+  @media (min-width:681px) and (max-width:900px) and (orientation:portrait){
+    #stageGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .helpTwin canvas{width:240px}
+    #stageName{max-width:260px}
+  }
   /* ---------- phones, landscape: slim bars, twins side by side ---------- */
   @media (orientation:landscape) and (max-height:500px){
     #topbar{height:auto;min-height:48px;gap:10px;
@@ -271,7 +278,8 @@
     #scoreLabel{display:none}#scoreText{font-size:17px}
     .iconBtn{width:40px;height:40px}
     #stageWrap{gap:18px;padding:8px calc(14px + env(safe-area-inset-right)) 8px calc(14px + env(safe-area-inset-left))}
-    .panel{padding:6px;width:min(760px,calc((100dvh - 128px)*1.1111),calc(50vw - 40px))}
+    .panel{padding:6px;width:min(760px,calc((100dvh - 128px)*1.1111),calc(50vw - 40px));
+      width:min(760px,calc((100cqh - 2px)*1.1111),calc(50cqw - 40px))}
     #statusText{font-size:13.5px;text-align:left;padding:0}
     #botbar .right{flex:none;gap:8px}
     .bar .left{min-width:0}
